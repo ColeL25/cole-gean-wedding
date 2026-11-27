@@ -1,0 +1,6 @@
+# local tools and system files, not part of the website
+.claude/
+.DS_Store
+
+# private: contains the guest list
+google-apps-script.gs

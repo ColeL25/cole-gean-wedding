@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- keep the wedding site (and its guest list) out of search results -->
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Cole &amp; GeAn · July 18, 2027</title>
+  <meta name="description" content="Cole and GeAn are getting married on July 18, 2027 at the Van Dusen Mansion." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23f7f4ee' stroke='%23a88a5a' stroke-width='2'/%3E%3Ctext x='32' y='41' font-family='Georgia,serif' font-size='24' text-anchor='middle' fill='%231d1b18'%3ECG%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Pinyon+Script&family=Great+Vibes&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="locked">
+
+  <!-- =====================================================
+       WELCOME GATE — guests enter their name to open the site
+       ===================================================== -->
+  <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+    <div class="gate-card">
+      <div class="mono" aria-hidden="true"><span>C</span><span>G</span></div>
+      <p class="script-kicker">welcome</p>
+      <h1 class="gate-title" id="gate-title">Cole <i>&amp;</i> GeAn</h1>
+      <p class="gate-lead">To open the site, please enter your <b>first and last name</b> as it appears on your invitation.</p>
+      <form id="gateForm" novalidate>
+        <label class="line-field">
+          <span class="prefix sm">Name</span>
+          <input name="guest" type="text" autocomplete="name" placeholder="First and last name" aria-label="Your first and last name" />
+        </label>
+        <button class="btn" type="submit">Enter</button>
+        <p class="gate-msg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- shared paints for the embossed anemones and vines -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <!-- blind emboss: raised paper catches light above-left, casts shadow below-right -->
+      <filter id="emboss" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceAlpha" stdDeviation="1.3" result="b" />
+        <feOffset in="b" dx="1.3" dy="1.7" result="sh" />
+        <feColorMatrix in="sh" type="matrix" values="0 0 0 0 .34  0 0 0 0 .26  0 0 0 0 .15  0 0 0 .4 0" result="shadow" />
+        <feOffset in="SourceAlpha" dx="-.9" dy="-.9" result="h0" />
+        <feGaussianBlur in="h0" stdDeviation=".35" result="h1" />
+        <feColorMatrix in="h1" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0" result="hl" />
+        <feMerge><feMergeNode in="shadow" /><feMergeNode in="hl" /><feMergeNode in="SourceGraphic" /></feMerge>
+      </filter>
+      <!-- petals: a touch deeper toward the base, so each one reads as curved -->
+      <linearGradient id="petalGrad" x1="0" y1="1" x2="0" y2="0">
+        <stop offset="0" stop-color="#e4ddcf" />
+        <stop offset=".35" stop-color="#f1ece3" />
+        <stop offset="1" stop-color="#fbf9f4" />
+      </linearGradient>
+      <linearGradient id="shadeL" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#8a7556" stop-opacity=".14" />
+        <stop offset=".6" stop-color="#8a7556" stop-opacity="0" />
+      </linearGradient>
+      <linearGradient id="shadeR" x1="1" y1="0" x2="0" y2="0">
+        <stop offset="0" stop-color="#8a7556" stop-opacity=".12" />
+        <stop offset=".6" stop-color="#8a7556" stop-opacity="0" />
+      </linearGradient>
+      <radialGradient id="dome" cx=".35" cy=".3" r=".75">
+        <stop offset="0" stop-color="#fffdf8" />
+        <stop offset=".6" stop-color="#efe9de" />
+        <stop offset="1" stop-color="#ddd4c4" />
+      </radialGradient>
+      <!-- vines and leaves, also blind-embossed (colours set by --vine-* in styles.css) -->
+      <!-- champagne-gold accents on the flowers and vines -->
+      <linearGradient id="botGold" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#a6864f" />
+        <stop offset=".4" stop-color="#e6d3a6" />
+        <stop offset=".6" stop-color="#c3a46c" />
+        <stop offset="1" stop-color="#9c7c48" />
+      </linearGradient>
+      <linearGradient id="vineGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" class="v-deep" />
+        <stop offset=".4" class="v-mid" />
+        <stop offset=".55" class="v-light" />
+        <stop offset="1" class="v-mid" />
+      </linearGradient>
+      <linearGradient id="leafLight" x1="0" y1="1" x2="0" y2="0">
+        <stop offset="0" class="v-light" />
+        <stop offset="1" class="v-mid" />
+      </linearGradient>
+      <linearGradient id="leafDark" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" class="v-mid" />
+        <stop offset="1" class="v-deep" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <header class="nav" id="nav">
+    <a href="#top" class="nav-mono" aria-label="Back to top"><span data-bind="i1">C</span><span data-bind="i2">G</span></a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    <nav class="nav-links">
+      <a href="#story">Our Story</a>
+      <a href="#venue">Venue</a>
+      <a href="#timeline">Timeline</a>
+      <a href="#attire">Attire</a>
+      <a href="#travel">Travel</a>
+      <a href="#registry">Registry</a>
+      <a href="#songs">Songs</a>
+      <a href="#faq">FAQ</a>
+      <a href="#rsvp" class="nav-rsvp">RSVP</a>
+    </nav>
+  </header>
+
+  <!-- =====================================================
+       OPENING — the envelope
+       ===================================================== -->
+  <section class="opening" id="top">
+    <div class="stage">
+      <div class="table" aria-hidden="true"></div>
+
+      <header class="intro">
+        <p class="intro-kicker">The wedding of</p>
+        <h1 class="intro-names"><span data-bind="p1">Cole</span> <i>&amp;</i> <span data-bind="p2">GeAn</span></h1>
+      </header>
+
+      <div class="envelope">
+        <div class="env-back"><div class="liner"></div></div>
+
+        <!-- The invitation card. It grows to become the page. -->
+        <div class="card" id="card">
+          <div class="card-face">
+            <svg class="bot card-bot tl" data-bot="corner" data-seed="11" aria-hidden="true"></svg>
+            <svg class="bot card-bot br" data-bot="corner" data-seed="29" aria-hidden="true"></svg>
+            <div class="card-frame" aria-hidden="true"></div>
+            <div class="mono" aria-hidden="true"><span data-bind="i1">C</span><span data-bind="i2">G</span></div>
+            <p class="c-label">Together with their families</p>
+            <h2 class="c-names">
+              <span data-bind="p1">Cole</span>
+              <span class="c-amp">&amp;</span>
+              <span data-bind="p2">GeAn</span>
+            </h2>
+            <p class="c-line">invite you to celebrate their marriage</p>
+            <p class="c-date">Saturday, July 18, 2027</p>
+            <p class="c-line">at four o’clock in the afternoon</p>
+            <p class="c-venue foil">The Van Dusen Mansion</p>
+            <p class="c-line">Dinner and dancing to follow</p>
+          </div>
+        </div>
+
+        <svg class="pocket" viewBox="0 0 140 100" preserveAspectRatio="none" aria-hidden="true">
+          <path class="p-side" d="M0 0 L66 54 Q70 57 74 54 L140 0 V100 H0 Z" />
+          <path class="p-bottom" d="M0 100 V96 C 26 74, 52 58, 66 55 Q70 54 74 55 C 88 58, 114 74, 140 96 V100 Z" />
+          <path class="p-fold" d="M0 96 C 26 74, 52 58, 66 55 Q70 54 74 55 C 88 58, 114 74, 140 96" />
+          <path class="p-fold faint" d="M0 0 L66 54 M140 0 L74 54" />
+        </svg>
+        <div class="pocket-grain" aria-hidden="true"></div>
+
+        <div class="flap">
+          <div class="flap-out">
+            <div class="flap-out-bg"></div>
+            <p class="return"><span class="return-names foil"><span data-bind="p1">Cole</span> &amp; <span data-bind="p2">GeAn</span></span><span class="return-date foil">July 18, 2027</span></p>
+          </div>
+          <div class="flap-in"></div>
+        </div>
+
+        <!-- Wax seal: a height map lit by SVG lighting filters -->
+        <div class="seal" aria-hidden="true">
+          <!-- One height map, two channels: red = the poured body (given an irregular,
+               poured edge), green = the stamped impression (kept crisp; 128 = flat). The filter
+               turns that height into glossy, metallic gold wax under a soft light. -->
+          <svg viewBox="-10 -10 140 140">
+            <defs>
+              <filter id="waxReal" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+                <feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="3" seed="4" result="n" />
+                <feDisplacementMap in="SourceGraphic" in2="n" scale="10" xChannelSelector="R" yChannelSelector="G" result="disp" />
+                <feColorMatrix in="disp" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0" result="bodyA" />
+                <feGaussianBlur in="bodyA" stdDeviation="2.6" result="bodyH" />
+                <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 1 0 -.5 .5" result="detA" />
+                <feGaussianBlur in="detA" stdDeviation=".85" result="detH" />
+                <feComposite in="bodyH" in2="detH" operator="arithmetic" k2="1" k3=".9" k4="-.45" result="height0" />
+                <!-- micro-texture of real wax (also smooths away banding in the lighting) -->
+                <feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="21" result="micro" />
+                <feColorMatrix in="micro" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  .011 0 0 0 0" result="microA" />
+                <feComposite in="height0" in2="microA" operator="arithmetic" k2="1" k3="1" result="height" />
+                <feGaussianBlur in="bodyA" stdDeviation=".6" result="bodySoft" />
+                <feComponentTransfer in="bodySoft" result="mask"><feFuncA type="linear" slope="6" intercept="-.5" /></feComponentTransfer>
+                <feDiffuseLighting in="height" surfaceScale="7" diffuseConstant="1.2" lighting-color="#fff" result="diff"><feDistantLight azimuth="225" elevation="42" /></feDiffuseLighting>
+                <feSpecularLighting in="height" surfaceScale="7" specularConstant=".6" specularExponent="20" lighting-color="#fff4dc" result="spec"><feDistantLight azimuth="225" elevation="42" /></feSpecularLighting>
+                <feColorMatrix in="height" type="matrix" values="0 0 0 .36 .66  0 0 0 .36 .63  0 0 0 .3 .6  0 0 0 0 1" result="thick" />
+                <feFlood flood-color="#b88d4c" />
+                <feComposite in2="thick" operator="arithmetic" k1="1" result="gold" />
+                <feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="9" result="fine" />
+                <feColorMatrix in="fine" type="matrix" values="0 0 0 0 .9  0 0 0 0 .86  0 0 0 0 .8  0 0 0 0 1" result="mottle" />
+                <feBlend in="gold" in2="mottle" mode="multiply" result="goldM" />
+                <feComposite in="goldM" in2="diff" operator="arithmetic" k1="1.08" result="shaded" />
+                <feComposite in="spec" in2="mask" operator="in" result="specIn" />
+                <feComposite in="shaded" in2="specIn" operator="arithmetic" k2="1" k3=".6" result="lit" />
+                <feComposite in="lit" in2="mask" operator="in" />
+              </filter>
+            </defs>
+            <g filter="url(#waxReal)">
+              <!-- the thin overflow of poured wax -->
+              <g fill="rgb(92,128,0)">
+                <circle cx="60" cy="60" r="53" />
+                <circle cx="96" cy="84" r="15" />
+                <circle cx="24" cy="88" r="12" />
+                <circle cx="90" cy="22" r="10" />
+                <circle cx="20" cy="38" r="8" />
+              </g>
+              <!-- the thick, rounded body -->
+              <circle cx="60" cy="60" r="45" fill="rgb(212,128,0)" />
+              <!-- a couple of tiny air bubbles -->
+              <circle cx="31" cy="76" r="1.6" fill="rgb(150,128,0)" />
+              <circle cx="88" cy="47" r="1.2" fill="rgb(160,128,0)" />
+              <!-- the die's impression: a raised lip of pushed-up wax, then a recessed disc -->
+              <circle cx="60" cy="60" r="38.5" fill="none" stroke="rgb(212,176,0)" stroke-width="3" />
+              <circle cx="60" cy="60" r="36.5" fill="rgb(212,66,0)" />
+              <circle cx="60" cy="60" r="31.5" fill="none" stroke="rgb(212,188,0)" stroke-width="2.2" stroke-dasharray=".1 4.2" stroke-linecap="round" />
+              <text x="46" y="75" text-anchor="middle" font-family="Great Vibes, cursive" font-size="42" fill="rgb(212,196,0)" stroke="rgb(212,196,0)" stroke-width="1" stroke-linejoin="round">C</text>
+              <text x="73" y="75" text-anchor="middle" font-family="Great Vibes, cursive" font-size="42" fill="rgb(212,196,0)" stroke="rgb(212,196,0)" stroke-width="1" stroke-linejoin="round">G</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <div class="open-hint"><span>Scroll to open</span><i aria-hidden="true"></i></div>
+    </div>
+  </section>
+
+  <main class="surface">
+
+    <!-- ============ COUNTDOWN ============ -->
+    <section class="sec countdown" id="countdown">
+      <div class="piece dark wide" style="--rot:-.4deg">
+        <div class="mono foil-mono small" aria-hidden="true"><span data-bind="i1">C</span><span data-bind="i2">G</span></div>
+        <p class="script-kicker foil">Until we say I do</p>
+        <div class="clock">
+          <div><b class="foil" id="cd-d">000</b><span>Days</span></div>
+          <div><b class="foil" id="cd-h">00</b><span>Hours</span></div>
+          <div><b class="foil" id="cd-m">00</b><span>Minutes</span></div>
+          <div><b class="foil" id="cd-s">00</b><span>Seconds</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ OUR STORY & ENGAGEMENT ============ -->
+    <section class="sec story" id="story">
+      <svg class="bot side-bot left" data-bot="side" data-seed="5" aria-hidden="true"></svg>
+      <header class="sec-head reveal">
+        <p class="script-kicker">how it all began</p>
+        <h2>Our Story &amp; Engagement</h2>
+        <div class="divider" aria-hidden="true"><span></span><div class="mono tiny"><span data-bind="i1">C</span><span data-bind="i2">G</span></div><span></span></div>
+      </header>
+
+      <article class="chapter">
+        <figure class="print piece" style="--rot:-2deg">
+          <div class="photo"><img src="images/where-it-started.jpg" alt="Cole and GeAn smiling together on a city sidewalk" style="object-position: 50% 72%;" /></div>
+          <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+        </figure>
+        <div class="chapter-text reveal">
+          <p class="label">Chapter one</p>
+          <h3>How We Met</h3>
+          <p>Their story began with a little encouragement from the bride’s sister’s best friend, which led her to create a Facebook Dating account. After a month of texting, they finally met in person for their first date at Made Coffee in Stillwater. Apparently, one date wasn’t enough, because they decided to go on a second date later that same day! From that moment on, the two have been inseparable.</p>
+        </div>
+      </article>
+
+      <article class="chapter flip">
+        <figure class="print piece" style="--rot:1.6deg">
+          <div class="photo"><img src="images/a-favorite-day.jpg" alt="Cole carrying GeAn and kissing her beside a pond with a fountain" style="object-position: 50% 60%;" /></div>
+          <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+        </figure>
+        <div class="chapter-text reveal">
+          <p class="label">Chapter two</p>
+          <h3>Falling in Love</h3>
+          <p>Their love story has been built on the little moments, spontaneous adventures, and memories they’ve made along the way. Whether it’s taking trips to Stillwater, going on hikes, exploring new places, enjoying ice cream dates, trying new coffee shops, or discovering new foods, they’ve found so much joy in simply spending time together. Some of their favorite memories come from the simplest dates, like going for car rides with music playing, having long conversations, and enjoying each other’s company. Through it all, they’ve learned that it’s not always about where they go or what they do, but about being together.</p>
+        </div>
+      </article>
+
+      <article class="chapter">
+        <figure class="print piece" style="--rot:-1.2deg">
+          <div class="photo"><img src="images/the-question.jpg" alt="GeAn's engagement ring, hand in hand with Cole above Gooseberry Falls" style="object-position: 50% 55%;" /></div>
+          <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+        </figure>
+        <div class="chapter-text reveal">
+          <p class="label">Chapter three</p>
+          <h3>The Engagement</h3>
+          <p>Their engagement story began with a weekend up north filled with hiking, trying new restaurants, and enjoying time together. While exploring Gooseberry Falls, they stopped at a secluded overlook to admire the beautiful views. Little did the bride know, Cole had a very special surprise planned! Surrounded by nature, Cole got down on one knee and asked her to marry him, and of course, she said yes! To make the day even more memorable, the newly engaged couple continued their adventure with an accidental 11-mile hike, which felt perfectly fitting for their love of exploring together.</p>
+        </div>
+      </article>
+
+      <div class="piece deckle-wrap engaged-wrap next-chapter-wrap" style="--rot:.6deg">
+        <article class="deckle engaged next-chapter">
+          <div class="mono small" aria-hidden="true"><span data-bind="i1">C</span><span data-bind="i2">G</span></div>
+          <p class="label">Chapter four</p>
+          <h3>The Next Chapter</h3>
+          <p>What started with two people meeting for the first time has grown into a partnership filled with laughter, adventure, comfort, and a love that continues to grow every day. From spontaneous adventures to the everyday moments that mean the most, they’ve built a life together that they can’t wait to keep writing. They look forward to exploring new places, creating traditions, and sharing countless more memories together. They’re excited to celebrate their love with the people who mean the most to them and begin their next chapter as husband and wife!</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ VENUE ============ -->
+    <section class="sec venue" id="venue">
+      <div class="venue-grid">
+        <div class="venue-copy reveal">
+          <p class="script-kicker">where we’ll gather</p>
+          <h2>The Van Dusen Mansion</h2>
+          <p>Built in 1892–93 for grain merchant George W. Van Dusen, the mansion near Loring Park is one of Minneapolis’ great Gilded Age homes — pink Sioux quartzite walls, steep slate roofs and a slender turret with a copper finial.</p>
+          <p>We’ll exchange vows outside in the stone courtyard, then move inside for dinner and dancing.</p>
+        </div>
+        <div class="piece place-card deboss" style="--rot:1.2deg">
+          <p class="label">Ceremony &amp; Reception</p>
+          <p class="place-name">The Van Dusen Mansion</p>
+          <p class="place-addr">1900 LaSalle Avenue<br />Minneapolis, Minnesota 55403</p>
+          <svg class="venue-art" viewBox="0 0 400 330" role="img" aria-label="An engraved illustration of the Van Dusen Mansion">
+            <defs>
+              <linearGradient id="va-foil" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="400" y2="330">
+                <stop offset="0" stop-color="#a1824f" /><stop offset=".35" stop-color="#e3cd9c" /><stop offset=".55" stop-color="#b8975e" /><stop offset=".8" stop-color="#d9c08d" /><stop offset="1" stop-color="#9a7a46" />
+              </linearGradient>
+            </defs>
+            <g>
+              <path pathLength="1" style="--s:0.020" class="gold fill" d="M309.5 160 V62 L313.5 16 L317.5 62 V160" />
+              <path pathLength="1" style="--s:0.100" class="gold-fine" d="M311 62 L313.5 30 M316 62 L313.5 30" />
+              <path pathLength="1" style="--s:0.140" class="gold" d="M313.5 16 V4" />
+              <path pathLength="1" style="--s:0.180" class="gold" d="M312.1 7 a1.4 1.4 0 1 0 2.8 0 a1.4 1.4 0 1 0 -2.8 0" />
+              <path pathLength="1" style="--s:0.040" class="fill" d="M228 156 L252 52 H285 L348 156 Z" />
+              <path pathLength="1" style="--s:0.200" class="hatch" d="M345.1 151.1 L346.6 156 M339.6 142.2 L344.1 156 M333.6 132.3 L341.3 156 M328 122.9 L338.7 156 M321.9 112.9 L335.9 156 M315.8 102.8 L333.1 156 M310.6 94.3 L330.7 156 M305.6 86 L328.3 156 M299.1 75.3 L325.3 156 M293.7 66.3 L322.8 156 M288.2 57.3 L320.3 156 M283.4 52 L317.1 156 M280.6 52 L314.4 156 M277.6 52 L311.4 156 M274.9 52 L308.7 156 M272.1 52 L305.9 156 M269.6 52 L303.4 156 M266.8 52 L300.6 156 M263.7 52 L297.5 156 M261 52 L294.8 156 M258.1 52 L291.9 156 M255.2 52 L289 156 M252.8 52 L286.6 156 M251.1 55.8 L283.7 156 M249.9 60.9 L280.8 156 M248.9 65.5 L278.3 156 M247.9 69.8 L275.9 156 M246.6 75.2 L272.9 156 M245.5 80.1 L270.2 156 M244.3 85.3 L267.3 156 M243 90.8 L264.2 156 M241.8 96 L261.3 156 M240.6 101.6 L258.2 156 M239.5 106.4 L255.6 156 M238.2 111.7 L252.6 156 M237.1 116.6 L249.9 156 M235.8 122.1 L246.8 156 M234.6 127.6 L243.8 156 M233.6 131.9 L241.4 156 M232.5 136.3 L238.9 156 M231.5 140.8 L236.4 156 M230.2 146.4 L233.3 156 M229.1 151.2 L230.6 156" />
+              <path pathLength="1" style="--s:0.080" class="gold fill" d="M250 44 h37 v8 h-37 Z" />
+              <path pathLength="1" style="--s:0.180" class="gold-fine" d="M252 44 l3 4 l3 -4 l3 4 l3 -4 l3 4 l3 -4 l3 4 l3 -4 l3 4 l3 -4 l3 4 l3 -4" />
+              <path pathLength="1" style="--s:0.140" class="gold" d="M256 44 V9" />
+              <path pathLength="1" style="--s:0.180" class="gold" d="M254.6 12 a1.4 1.4 0 1 0 2.8 0 a1.4 1.4 0 1 0 -2.8 0" />
+              <path pathLength="1" style="--s:0.160" class="gold" d="M281 44 V12" />
+              <path pathLength="1" style="--s:0.200" class="gold" d="M279.6 15 a1.4 1.4 0 1 0 2.8 0 a1.4 1.4 0 1 0 -2.8 0" />
+              <path pathLength="1" style="--s:0.060" class="fill" d="M318 160 V48 H338 V160" />
+              <path pathLength="1" style="--s:0.300" class="stone" d="M320.5 54 h6.5 M323.2 78 h6.9 M323 84 h6.1 M324 96 h5.5 M319.2 102 h5 M330.2 102 h4.8 M321.7 126 h4.1 M320.6 144 h5.8 M331.3 144 h5.7 M333.7 150 h3.3" />
+              <path pathLength="1" style="--s:0.100" class="fill" d="M315.5 42 h25 v6 h-25 Z" />
+              <path pathLength="1" style="--s:0.120" d="M321 37 h5 v5 h-5 Z M330 37 h5 v5 h-5 Z" />
+              <path pathLength="1" style="--s:0.080" class="fill" d="M270 172 V64 H298 V172" />
+              <path pathLength="1" style="--s:0.320" class="stone" d="M272.2 70 h4.9 M283.6 70 h4.5 M292.8 70 h4.2 M285 76 h6.3 M285.8 82 h4.9 M274.2 88 h8 M272.7 94 h6.1 M283.9 94 h8.6 M288.5 106 h5.4 M271.3 112 h6.9 M287.5 130 h5.8 M274.1 142 h8.3 M273.4 148 h7.9 M284.5 148 h4.6 M273.5 154 h5.6 M272 160 h5.6 M283.4 160 h7.6" />
+              <path pathLength="1" style="--s:0.340" class="hatch" d="M297.1 66 L297.1 170 M295.3 66 L295.3 170 M293.6 66 L293.6 170 M291.8 66 L291.8 170" />
+              <path pathLength="1" style="--s:0.120" class="gold fill" d="M266 56 h36 v8 h-36 Z" />
+              <path pathLength="1" style="--s:0.200" class="gold-fine" d="M266 60 H302" />
+              <path pathLength="1" style="--s:0.100" class="fill" d="M228 156 L250 84 L272 156 Z" />
+              <path pathLength="1" style="--s:0.220" class="fine" d="M232 156 L250 92 L268 156" />
+              <path pathLength="1" style="--s:0.200" class="gold" d="M250 84 V72" />
+              <path pathLength="1" style="--s:0.240" class="gold" d="M248.6 75 a1.4 1.4 0 1 0 2.8 0 a1.4 1.4 0 1 0 -2.8 0" />
+              <path pathLength="1" style="--s:0.300" class="fill" d="M239.3 135.4 h8.4 v2.6 h-8.4 Z" />
+              <path pathLength="1" style="--s:0.320" class="fill" d="M240.5 138 h6 v9 h-6 Z" />
+              <path pathLength="1" style="--s:0.380" class="glass" d="M245.6 138 L246.5 139.5 M243.9 138 L246.5 142.5 M242.2 138 L246.5 145.5 M240.5 138.1 L245.6 147 M240.5 141.1 L243.9 147 M240.5 144.1 L242.2 147" />
+              <path pathLength="1" style="--s:0.400" class="fine" d="M243.5 138 v9" />
+              <path pathLength="1" style="--s:0.360" class="fine" d="M238.9 147.9 h9.2" />
+              <path pathLength="1" style="--s:0.310" class="fill" d="M252.3 135.4 h8.4 v2.6 h-8.4 Z" />
+              <path pathLength="1" style="--s:0.330" class="fill" d="M253.5 138 h6 v9 h-6 Z" />
+              <path pathLength="1" style="--s:0.390" class="glass" d="M258.6 138 L259.5 139.5 M256.9 138 L259.5 142.5 M255.2 138 L259.5 145.5 M253.5 138.1 L258.6 147 M253.5 141.1 L256.9 147 M253.5 144.1 L255.2 147" />
+              <path pathLength="1" style="--s:0.410" class="fine" d="M256.5 138 v9" />
+              <path pathLength="1" style="--s:0.370" class="fine" d="M251.9 147.9 h9.2" />
+              <path pathLength="1" style="--s:0.060" class="fill" d="M40 186 L150 98 H210 L230 186 Z" />
+              <path pathLength="1" style="--s:0.220" class="hatch" d="M208.4 98 L210.9 102 M204.8 98 L212.9 111 M201.4 98 L214.9 119.7 M198.4 98 L216.6 127.1 M195.3 98 L218.4 135 M192.5 98 L220 142.1 M189 98 L222 150.9 M185.6 98 L223.9 159.3 M182.1 98 L226 168.2 M178.6 98 L227.9 176.9 M175.3 98 L229.9 185.3 M171.9 98 L226.9 186 M168.6 98 L223.6 186 M165.8 98 L220.8 186 M162.5 98 L217.5 186 M159.8 98 L214.8 186 M157 98 L212 186 M153.5 98 L208.5 186 M150.8 98 L205.8 186 M148.7 99.1 L203 186 M146.8 100.6 L200.2 186 M144.4 102.5 L196.6 186 M142.5 104 L193.8 186 M140.7 105.4 L191 186 M138.4 107.3 L187.5 186 M136.5 108.8 L184.7 186 M134.1 110.7 L181.2 186 M131.9 112.5 L177.8 186 M129.6 114.3 L174.3 186 M127.2 116.3 L170.7 186 M125 118 L167.5 186 M122.7 119.9 L164 186 M120.8 121.3 L161.3 186 M118.5 123.2 L157.8 186 M116.4 124.9 L154.6 186 M114.2 126.7 L151.2 186 M112.3 128.2 L148.4 186 M110 130 L145 186 M107.6 131.9 L141.4 186 M105.8 133.4 L138.6 186 M103.8 135 L135.6 186 M101.6 136.7 L132.4 186 M99.3 138.6 L128.9 186 M97.3 140.2 L125.9 186 M95.4 141.7 L123.1 186 M93.4 143.3 L120.1 186 M91.2 145 L116.8 186 M88.9 146.9 L113.4 186 M86.9 148.5 L110.3 186 M84.8 150.1 L107.3 186 M82.8 151.8 L104.2 186 M80.8 153.4 L101.1 186 M78.7 155 L98 186 M76.8 156.5 L95.2 186 M74.7 158.2 L92.1 186 M72.3 160.2 L88.4 186 M70.2 161.8 L85.3 186 M67.9 163.7 L81.9 186 M66 165.2 L79 186 M63.8 167 L75.7 186 M61.5 168.8 L72.2 186 M59.3 170.6 L68.9 186 M57.1 172.3 L65.7 186 M55 174 L62.5 186 M52.8 175.8 L59.2 186 M50.4 177.7 L55.6 186 M48.5 179.2 L52.8 186 M46.7 180.7 L50 186 M44.4 182.5 L46.6 186 M42 184.4 L43 186" />
+              <path pathLength="1" style="--s:0.140" class="gold fill" d="M160 98 l4 -6 h14 l4 6 Z" />
+              <path pathLength="1" style="--s:0.200" class="gold" d="M169 92 V84" />
+              <path pathLength="1" style="--s:0.100" class="fill" d="M45 186 V74 H66 V186" />
+              <path pathLength="1" style="--s:0.350" class="stone" d="M48.2 80 h7.6 M59.1 86 h5.9 M48.9 92 h5.3 M57.4 92 h6.4 M46.9 122 h5.3 M50.3 128 h5.6 M46 140 h5.7 M48 146 h6.7 M59.1 146 h5.9 M50.7 176 h4.7" />
+              <path pathLength="1" style="--s:0.370" class="hatch" d="M65.1 76 L65.1 184 M63.3 76 L63.3 184 M61.6 76 L61.6 184 M60 76 L60 184" />
+              <path pathLength="1" style="--s:0.140" class="fill" d="M42.5 68 h26 v6 h-26 Z" />
+              <path pathLength="1" style="--s:0.160" d="M48 63 h5 v5 h-5 Z M57 63 h5 v5 h-5 Z" />
+              <path pathLength="1" style="--s:0.120" class="fill" d="M178 122 V66 H206 V122" />
+              <path pathLength="1" style="--s:0.370" class="stone" d="M197 72 h5.8 M191.8 78 h7.8 M192.5 84 h8.2 M190.7 90 h4.9 M182 96 h4.7 M183.9 108 h7.4" />
+              <path pathLength="1" style="--s:0.160" class="fill" d="M175.5 60 h33 v6 h-33 Z" />
+              <path pathLength="1" style="--s:0.160" class="gold fill" d="M86 152 L90 126 L94 152 Z" />
+              <path pathLength="1" style="--s:0.220" class="gold" d="M90 126 V110" />
+              <path pathLength="1" style="--s:0.260" class="gold" d="M88.6 113 a1.4 1.4 0 1 0 2.8 0 a1.4 1.4 0 1 0 -2.8 0" />
+              <path pathLength="1" style="--s:0.180" class="fill" d="M135.5 124 h15 v22 h-15 Z" />
+              <path pathLength="1" style="--s:0.280" class="fill" d="M137.3 126.4 h11.4 v2.6 h-11.4 Z" />
+              <path pathLength="1" style="--s:0.300" class="fill" d="M138.5 129 h9 v13 h-9 Z" />
+              <path pathLength="1" style="--s:0.360" class="glass" d="M146.6 129 L147.5 130.5 M144.9 129 L147.5 133.5 M143.2 129 L147.5 136.5 M141.4 129 L147.5 139.5 M139.7 129 L147.2 142 M138.5 129.9 L145.5 142 M138.5 132.9 L143.7 142 M138.5 135.9 L142 142 M138.5 138.9 L140.3 142 M138.5 141.9 L138.6 142" />
+              <path pathLength="1" style="--s:0.380" class="fine" d="M143 129 v13" />
+              <path pathLength="1" style="--s:0.340" class="fine" d="M136.9 142.9 h12.2" />
+              <path pathLength="1" style="--s:0.200" class="gold fill" d="M133 124 L143 104 L153 124 Z" />
+              <path pathLength="1" style="--s:0.260" class="gold" d="M143 104 V80" />
+              <path pathLength="1" style="--s:0.300" class="gold" d="M141.6 83 a1.4 1.4 0 1 0 2.8 0 a1.4 1.4 0 1 0 -2.8 0" />
+              <path pathLength="1" style="--s:0.180" class="fill" d="M184.5 124 h15 v22 h-15 Z" />
+              <path pathLength="1" style="--s:0.280" class="fill" d="M186.3 126.4 h11.4 v2.6 h-11.4 Z" />
+              <path pathLength="1" style="--s:0.300" class="fill" d="M187.5 129 h9 v13 h-9 Z" />
+              <path pathLength="1" style="--s:0.360" class="glass" d="M195.6 129 L196.5 130.5 M193.9 129 L196.5 133.5 M192.2 129 L196.5 136.5 M190.4 129 L196.5 139.5 M188.7 129 L196.2 142 M187.5 129.9 L194.5 142 M187.5 132.9 L192.7 142 M187.5 135.9 L191 142 M187.5 138.9 L189.3 142 M187.5 141.9 L187.6 142" />
+              <path pathLength="1" style="--s:0.380" class="fine" d="M192 129 v13" />
+              <path pathLength="1" style="--s:0.340" class="fine" d="M185.9 142.9 h12.2" />
+              <path pathLength="1" style="--s:0.200" class="gold fill" d="M182 124 L192 104 L202 124 Z" />
+              <path pathLength="1" style="--s:0.260" class="gold" d="M192 104 V80" />
+              <path pathLength="1" style="--s:0.300" class="gold" d="M190.6 83 a1.4 1.4 0 1 0 2.8 0 a1.4 1.4 0 1 0 -2.8 0" />
+              <path pathLength="1" style="--s:0.200" class="fill" d="M145 186 V158 Q145 140 165 138 Q185 140 185 158 V186 Z" />
+              <path pathLength="1" style="--s:0.300" class="fine" d="M149 186 V159 Q149 144 165 142 Q181 144 181 159 V186" />
+              <path pathLength="1" style="--s:0.340" class="fill" d="M156.8 149.4 h16.4 v2.6 h-16.4 Z" />
+              <path pathLength="1" style="--s:0.360" class="fill" d="M158 152 h14 v22 h-14 Z" />
+              <path pathLength="1" style="--s:0.420" class="glass" d="M171.1 152 L172 153.5 M169.4 152 L172 156.5 M167.7 152 L172 159.5 M165.9 152 L172 162.5 M164.2 152 L172 165.5 M162.5 152 L172 168.5 M160.7 152 L172 171.5 M159 152 L171.7 174 M158 153.3 L170 174 M158 156.3 L168.2 174 M158 159.3 L166.5 174 M158 162.3 L164.8 174 M158 165.3 L163.1 174 M158 168.3 L161.3 174 M158 171.3 L159.6 174" />
+              <path pathLength="1" style="--s:0.440" class="fine" d="M165 152 v22 M158 159.9 h14" />
+              <path pathLength="1" style="--s:0.400" class="fine" d="M156.4 174.9 h17.2" />
+              <path pathLength="1" style="--s:0.240" class="fill" d="M47 298 V186 H205 V298" />
+              <path pathLength="1" style="--s:0.240" class="fill" d="M205 298 V156 H349 V298" />
+              <path pathLength="1" style="--s:0.500" class="stone" d="M49.4 195 h5 M72.5 195 h7.2 M85.1 195 h7.8 M121.9 195 h5.1 M131.1 195 h7.9 M144.3 195 h5 M153.1 195 h6 M162.3 195 h4.6 M172.3 195 h4.3 M191.1 195 h6 M53.8 202 h5.1 M73.9 202 h4.6 M95.8 202 h8.7 M120.2 202 h5.7 M144.2 202 h4.2 M152.2 202 h4.2 M162.7 202 h8.5 M193 202 h8.7 M52 209 h8.7 M65.2 209 h8.2 M119.1 209 h5.8 M152.2 209 h7.6 M185.8 209 h4.5 M64.4 216 h5.9 M75.2 216 h8.8 M89.9 216 h4.6 M100.7 216 h5.2 M129.2 216 h6.8 M155.6 216 h4.9 M163.9 216 h8.1 M175.2 216 h8.8 M67 223 h8.4 M81.4 223 h6.2 M119.1 223 h4.4 M152.1 223 h5.1 M165.2 223 h5.7 M174.3 223 h5.1 M107.2 230 h8.7 M119.4 230 h7.6 M132.6 230 h7.2 M146.5 230 h5.4 M168.7 230 h4.5 M178.3 230 h4.4 M53.4 237 h5.9 M99.4 237 h5.5 M111.9 237 h4.1 M121.6 237 h6.7 M158.7 237 h4.2 M165.9 237 h6.2 M175.4 237 h6.7 M197 237 h5.3 M66.6 244 h5.2 M93.7 244 h6.8 M168.2 244 h6.7 M191.2 244 h8.8 M125.6 251 h7.2 M140.5 251 h4.9 M152.5 251 h5.6 M165.8 251 h8.7 M179.5 251 h5.4 M189.2 251 h8.9 M76.4 258 h4 M88.2 258 h4.3 M115.5 258 h8.5 M173.4 258 h5.9 M184.3 258 h8.9 M196.9 258 h4.7 M53.6 265 h4.4 M90.1 265 h7.5 M151.9 265 h8.2 M168 265 h8.2 M180.5 265 h5 M98.6 272 h6.5 M199.3 272 h3.7 M71.6 279 h8.9 M133.3 279 h6.9 M153.9 279 h4.4 M83.7 286 h4.4 M100.8 286 h5.4 M124.2 286 h6.2 M138.3 286 h7.5 M197.8 286 h5 M62 293 h6.9 M96.8 293 h6.6 M107.9 293 h8.5 M122 293 h7.1 M151.2 293 h5 M161.4 293 h5.6 M196.7 293 h5.1" />
+              <path pathLength="1" style="--s:0.520" class="stone" d="M222.6 165 h4.3 M231.8 165 h4.9 M241 165 h7.5 M252 165 h5.1 M283.5 165 h7.8 M211.1 172 h8.9 M228 172 h6.4 M290.3 172 h8.1 M241.8 179 h5.9 M263 179 h6 M274 179 h6.9 M284.2 179 h6.4 M296.1 179 h4.8 M320.8 179 h6 M208.3 186 h8.8 M223 186 h6.6 M249.2 186 h8.5 M264.3 186 h7.8 M277.3 186 h8.9 M302.2 186 h6.5 M255.7 193 h8.6 M282.5 193 h7.7 M319.1 193 h4.7 M327.2 193 h7.9 M210.5 200 h4 M221 200 h4.9 M240.6 200 h8 M278.6 200 h5.7 M289.4 200 h4.5 M310.9 200 h4.1 M228.8 207 h7.1 M239.5 207 h9 M253.3 207 h9 M267.8 207 h6.4 M281.9 207 h6.1 M304.7 207 h8.5 M329.6 207 h5.5 M211.8 214 h5 M235.7 214 h7.2 M294.7 214 h4.1 M340.4 214 h5.7 M209.9 221 h7.1 M220.9 221 h4.5 M242 221 h5.7 M263.4 221 h7.6 M275.1 221 h5.1 M309.7 221 h6.5 M332.8 221 h8.6 M258.6 228 h4.7 M270.5 228 h6.1 M281.8 228 h8.6 M293.6 228 h8.7 M307.2 228 h8.9 M319.6 228 h8.4 M332.1 228 h8.7 M208.7 235 h5.5 M219.9 235 h6.8 M256.5 235 h5.3 M281.9 235 h6.8 M311.9 235 h8.6 M216 242 h8.4 M228.2 242 h5.6 M238.4 242 h6.7 M273.8 242 h4.6 M285.6 242 h6.4 M297.6 242 h8.2 M310.6 242 h5.8 M220.4 249 h8 M257.3 249 h5.9 M299.6 249 h6.7 M313.8 249 h4.5 M225.1 256 h7.5 M247.3 256 h6.9 M285.7 256 h8.3 M320.6 256 h5.6 M333.1 256 h7.9 M224.3 263 h8.8 M237.2 263 h4.5 M295.2 263 h7.9 M319.9 263 h7.6 M342.4 263 h4 M236.2 270 h4 M277.9 270 h5.7 M299.9 270 h4 M338 270 h9 M222.5 277 h4.7 M260 277 h8.9 M273.4 277 h4.6 M309.2 277 h8.2 M321.8 277 h5.8 M223 284 h8.1 M235.9 284 h7.1 M313.1 284 h7.8 M325 284 h7.3 M221.9 291 h6.8 M234.9 291 h6.6 M274.3 291 h7.3 M288.2 291 h6.6 M313.8 291 h8.9 M343.2 291 h3.8" />
+              <path pathLength="1" style="--s:0.300" class="gold-fine" d="M38 186.5 H232 M200 156.5 H352" />
+              <path pathLength="1" style="--s:0.340" class="gold-fine" d="M339 158 V298" />
+              <path pathLength="1" style="--s:0.500" class="hatch" d="M347.9 158 L347.9 298 M345.6 158 L345.6 298 M343.4 158 L343.4 298 M341.3 158 L341.3 298 M339 158 L339 298 M337.1 158 L337.1 298 M334.8 158 L334.8 298 M332.8 158 L332.8 298 M330.3 158 L330.3 298" />
+              <path pathLength="1" style="--s:0.420" class="fill" d="M58.8 200.4 h20.4 v2.6 h-20.4 Z" />
+              <path pathLength="1" style="--s:0.440" class="fill" d="M60 203 h18 v8 h-18 Z" />
+              <path pathLength="1" style="--s:0.500" class="glass" d="M77.1 203 L78 204.5 M75.4 203 L78 207.5 M73.7 203 L78 210.5 M71.9 203 L76.6 211 M70.2 203 L74.8 211 M68.5 203 L73.1 211 M66.7 203 L71.4 211 M65 203 L69.6 211 M63.3 203 L67.9 211 M61.5 203 L66.2 211 M60 203.3 L64.4 211 M60 206.3 L62.7 211 M60 209.3 L61 211" />
+              <path pathLength="1" style="--s:0.520" class="fine" d="M69 203 v8" />
+              <path pathLength="1" style="--s:0.480" class="fine" d="M58.4 211.9 h21.2" />
+              <path pathLength="1" style="--s:0.450" class="fill" d="M58.8 213.4 h20.4 v2.6 h-20.4 Z" />
+              <path pathLength="1" style="--s:0.470" class="fill" d="M60 216 h18 v22 h-18 Z" />
+              <path pathLength="1" style="--s:0.530" class="glass" d="M77.1 216 L78 217.5 M75.4 216 L78 220.5 M73.7 216 L78 223.5 M71.9 216 L78 226.5 M70.2 216 L78 229.5 M68.5 216 L78 232.5 M66.7 216 L78 235.5 M65 216 L77.7 238 M63.3 216 L76 238 M61.5 216 L74.2 238 M60 216.3 L72.5 238 M60 219.3 L70.8 238 M60 222.3 L69.1 238 M60 225.3 L67.3 238 M60 228.3 L65.6 238 M60 231.3 L63.9 238 M60 234.3 L62.1 238 M60 237.3 L60.4 238" />
+              <path pathLength="1" style="--s:0.550" class="fine" d="M69 216 v22 M60 223.9 h18" />
+              <path pathLength="1" style="--s:0.510" class="fine" d="M58.4 238.9 h21.2" />
+              <path pathLength="1" style="--s:0.500" class="fill" d="M58.8 255.4 h20.4 v2.6 h-20.4 Z" />
+              <path pathLength="1" style="--s:0.520" class="fill" d="M60 258 h18 v30 h-18 Z" />
+              <path pathLength="1" style="--s:0.580" class="glass" d="M77.1 258 L78 259.5 M75.4 258 L78 262.5 M73.7 258 L78 265.5 M71.9 258 L78 268.5 M70.2 258 L78 271.5 M68.5 258 L78 274.5 M66.7 258 L78 277.5 M65 258 L78 280.5 M63.3 258 L78 283.5 M61.5 258 L78 286.5 M60 258.3 L77.1 288 M60 261.3 L75.4 288 M60 264.3 L73.7 288 M60 267.3 L71.9 288 M60 270.3 L70.2 288 M60 273.3 L68.5 288 M60 276.3 L66.7 288 M60 279.3 L65 288 M60 282.3 L63.3 288 M60 285.3 L61.5 288" />
+              <path pathLength="1" style="--s:0.600" class="fine" d="M69 258 v30 M60 268.8 h18" />
+              <path pathLength="1" style="--s:0.560" class="fine" d="M58.4 288.9 h21.2" />
+              <path pathLength="1" style="--s:0.440" class="fill" d="M84.8 200.4 h20.4 v2.6 h-20.4 Z" />
+              <path pathLength="1" style="--s:0.460" class="fill" d="M86 203 h18 v8 h-18 Z" />
+              <path pathLength="1" style="--s:0.520" class="glass" d="M103.1 203 L104 204.5 M101.4 203 L104 207.5 M99.7 203 L104 210.5 M97.9 203 L102.6 211 M96.2 203 L100.8 211 M94.5 203 L99.1 211 M92.7 203 L97.4 211 M91 203 L95.6 211 M89.3 203 L93.9 211 M87.5 203 L92.2 211 M86 203.3 L90.4 211 M86 206.3 L88.7 211 M86 209.3 L87 211" />
+              <path pathLength="1" style="--s:0.540" class="fine" d="M95 203 v8" />
+              <path pathLength="1" style="--s:0.500" class="fine" d="M84.4 211.9 h21.2" />
+              <path pathLength="1" style="--s:0.470" class="fill" d="M84.8 213.4 h20.4 v2.6 h-20.4 Z" />
+              <path pathLength="1" style="--s:0.490" class="fill" d="M86 216 h18 v22 h-18 Z" />
+              <path pathLength="1" style="--s:0.550" class="glass" d="M103.1 216 L104 217.5 M101.4 216 L104 220.5 M99.7 216 L104 223.5 M97.9 216 L104 226.5 M96.2 216 L104 229.5 M94.5 216 L104 232.5 M92.7 216 L104 235.5 M91 216 L103.7 238 M89.3 216 L102 238 M87.5 216 L100.2 238 M86 216.3 L98.5 238 M86 219.3 L96.8 238 M86 222.3 L95.1 238 M86 225.3 L93.3 238 M86 228.3 L91.6 238 M86 231.3 L89.9 238 M86 234.3 L88.1 238 M86 237.3 L86.4 238" />
+              <path pathLength="1" style="--s:0.570" class="fine" d="M95 216 v22 M86 223.9 h18" />
+              <path pathLength="1" style="--s:0.530" class="fine" d="M84.4 238.9 h21.2" />
+              <path pathLength="1" style="--s:0.520" class="fill" d="M84.8 255.4 h20.4 v2.6 h-20.4 Z" />
+              <path pathLength="1" style="--s:0.540" class="fill" d="M86 258 h18 v30 h-18 Z" />
+              <path pathLength="1" style="--s:0.600" class="glass" d="M103.1 258 L104 259.5 M101.4 258 L104 262.5 M99.7 258 L104 265.5 M97.9 258 L104 268.5 M96.2 258 L104 271.5 M94.5 258 L104 274.5 M92.7 258 L104 277.5 M91 258 L104 280.5 M89.3 258 L104 283.5 M87.5 258 L104 286.5 M86 258.3 L103.1 288 M86 261.3 L101.4 288 M86 264.3 L99.7 288 M86 267.3 L97.9 288 M86 270.3 L96.2 288 M86 273.3 L94.5 288 M86 276.3 L92.7 288 M86 279.3 L91 288 M86 282.3 L89.3 288 M86 285.3 L87.5 288" />
+              <path pathLength="1" style="--s:0.620" class="fine" d="M95 258 v30 M86 268.8 h18" />
+              <path pathLength="1" style="--s:0.580" class="fine" d="M84.4 288.9 h21.2" />
+              <path pathLength="1" style="--s:0.460" class="fill" d="M122.8 200.4 h20.4 v2.6 h-20.4 Z" />
+              <path pathLength="1" style="--s:0.480" class="fill" d="M124 203 h18 v8 h-18 Z" />
+              <path pathLength="1" style="--s:0.540" class="glass" d="M141.1 203 L142 204.5 M139.4 203 L142 207.5 M137.7 203 L142 210.5 M135.9 203 L140.6 211 M134.2 203 L138.8 211 M132.5 203 L137.1 211 M130.7 203 L135.4 211 M129 203 L133.6 211 M127.3 203 L131.9 211 M125.5 203 L130.2 211 M124 203.3 L128.4 211 M124 206.3 L126.7 211 M124 209.3 L125 211" />
+              <path pathLength="1" style="--s:0.560" class="fine" d="M133 203 v8" />
+              <path pathLength="1" style="--s:0.520" class="fine" d="M122.4 211.9 h21.2" />
+              <path pathLength="1" style="--s:0.490" class="fill" d="M122.8 213.4 h20.4 v2.6 h-20.4 Z" />
+              <path pathLength="1" style="--s:0.510" class="fill" d="M124 216 h18 v22 h-18 Z" />
+              <path pathLength="1" style="--s:0.570" class="glass" d="M141.1 216 L142 217.5 M139.4 216 L142 220.5 M137.7 216 L142 223.5 M135.9 216 L142 226.5 M134.2 216 L142 229.5 M132.5 216 L142 232.5 M130.7 216 L142 235.5 M129 216 L141.7 238 M127.3 216 L140 238 M125.5 216 L138.2 238 M124 216.3 L136.5 238 M124 219.3 L134.8 238 M124 222.3 L133.1 238 M124 225.3 L131.3 238 M124 228.3 L129.6 238 M124 231.3 L127.9 238 M124 234.3 L126.1 238 M124 237.3 L124.4 238" />
+              <path pathLength="1" style="--s:0.590" class="fine" d="M133 216 v22 M124 223.9 h18" />
+              <path pathLength="1" style="--s:0.550" class="fine" d="M122.4 238.9 h21.2" />
+              <path pathLength="1" style="--s:0.540" class="fill" d="M122.8 255.4 h20.4 v2.6 h-20.4 Z" />
+              <path pathLength="1" style="--s:0.560" class="fill" d="M124 258 h18 v30 h-18 Z" />
+              <path pathLength="1" style="--s:0.620" class="glass" d="M141.1 258 L142 259.5 M139.4 258 L142 262.5 M137.7 258 L142 265.5 M135.9 258 L142 268.5 M134.2 258 L142 271.5 M132.5 258 L142 274.5 M130.7 258 L142 277.5 M129 258 L142 280.5 M127.3 258 L142 283.5 M125.5 258 L142 286.5 M124 258.3 L141.1 288 M124 261.3 L139.4 288 M124 264.3 L137.7 288 M124 267.3 L135.9 288 M124 270.3 L134.2 288 M124 273.3 L132.5 288 M124 276.3 L130.7 288 M124 279.3 L129 288 M124 282.3 L127.3 288 M124 285.3 L125.5 288" />
+              <path pathLength="1" style="--s:0.640" class="fine" d="M133 258 v30 M124 268.8 h18" />
+              <path pathLength="1" style="--s:0.600" class="fine" d="M122.4 288.9 h21.2" />
+              <path pathLength="1" style="--s:0.480" class="fill" d="M154.8 200.4 h20.4 v2.6 h-20.4 Z" />
+              <path pathLength="1" style="--s:0.500" class="fill" d="M156 203 h18 v8 h-18 Z" />
+              <path pathLength="1" style="--s:0.560" class="glass" d="M173.1 203 L174 204.5 M171.4 203 L174 207.5 M169.7 203 L174 210.5 M167.9 203 L172.6 211 M166.2 203 L170.8 211 M164.5 203 L169.1 211 M162.7 203 L167.4 211 M161 203 L165.6 211 M159.3 203 L163.9 211 M157.5 203 L162.2 211 M156 203.3 L160.4 211 M156 206.3 L158.7 211 M156 209.3 L157 211" />
+              <path pathLength="1" style="--s:0.580" class="fine" d="M165 203 v8" />
+              <path pathLength="1" style="--s:0.540" class="fine" d="M154.4 211.9 h21.2" />
+              <path pathLength="1" style="--s:0.510" class="fill" d="M154.8 213.4 h20.4 v2.6 h-20.4 Z" />
+              <path pathLength="1" style="--s:0.530" class="fill" d="M156 216 h18 v22 h-18 Z" />
+              <path pathLength="1" style="--s:0.590" class="glass" d="M173.1 216 L174 217.5 M171.4 216 L174 220.5 M169.7 216 L174 223.5 M167.9 216 L174 226.5 M166.2 216 L174 229.5 M164.5 216 L174 232.5 M162.7 216 L174 235.5 M161 216 L173.7 238 M159.3 216 L172 238 M157.5 216 L170.2 238 M156 216.3 L168.5 238 M156 219.3 L166.8 238 M156 222.3 L165.1 238 M156 225.3 L163.3 238 M156 228.3 L161.6 238 M156 231.3 L159.9 238 M156 234.3 L158.1 238 M156 237.3 L156.4 238" />
+              <path pathLength="1" style="--s:0.610" class="fine" d="M165 216 v22 M156 223.9 h18" />
+              <path pathLength="1" style="--s:0.570" class="fine" d="M154.4 238.9 h21.2" />
+              <path pathLength="1" style="--s:0.560" class="fill" d="M154.8 255.4 h20.4 v2.6 h-20.4 Z" />
+              <path pathLength="1" style="--s:0.580" class="fill" d="M156 258 h18 v30 h-18 Z" />
+              <path pathLength="1" style="--s:0.640" class="glass" d="M173.1 258 L174 259.5 M171.4 258 L174 262.5 M169.7 258 L174 265.5 M167.9 258 L174 268.5 M166.2 258 L174 271.5 M164.5 258 L174 274.5 M162.7 258 L174 277.5 M161 258 L174 280.5 M159.3 258 L174 283.5 M157.5 258 L174 286.5 M156 258.3 L173.1 288 M156 261.3 L171.4 288 M156 264.3 L169.7 288 M156 267.3 L167.9 288 M156 270.3 L166.2 288 M156 273.3 L164.5 288 M156 276.3 L162.7 288 M156 279.3 L161 288 M156 282.3 L159.3 288 M156 285.3 L157.5 288" />
+              <path pathLength="1" style="--s:0.660" class="fine" d="M165 258 v30 M156 268.8 h18" />
+              <path pathLength="1" style="--s:0.620" class="fine" d="M154.4 288.9 h21.2" />
+              <path pathLength="1" style="--s:0.420" class="fill" d="M298.8 164.4 h14.4 v2.6 h-14.4 Z" />
+              <path pathLength="1" style="--s:0.440" class="fill" d="M300 167 h12 v15 h-12 Z" />
+              <path pathLength="1" style="--s:0.500" class="glass" d="M311.1 167 L312 168.5 M309.4 167 L312 171.5 M307.7 167 L312 174.5 M305.9 167 L312 177.5 M304.2 167 L312 180.5 M302.5 167 L311.1 182 M300.7 167 L309.4 182 M300 168.7 L307.7 182 M300 171.7 L305.9 182 M300 174.7 L304.2 182 M300 177.7 L302.5 182 M300 180.7 L300.7 182" />
+              <path pathLength="1" style="--s:0.520" class="fine" d="M306 167 v15" />
+              <path pathLength="1" style="--s:0.480" class="fine" d="M298.4 182.9 h15.2" />
+              <path pathLength="1" style="--s:0.460" class="fill" d="M298.8 209.4 h14.4 v2.6 h-14.4 Z" />
+              <path pathLength="1" style="--s:0.480" class="fill" d="M300 212 h12 v24 h-12 Z" />
+              <path pathLength="1" style="--s:0.540" class="glass" d="M311.1 212 L312 213.5 M309.4 212 L312 216.5 M307.7 212 L312 219.5 M305.9 212 L312 222.5 M304.2 212 L312 225.5 M302.5 212 L312 228.5 M300.7 212 L312 231.5 M300 213.7 L312 234.5 M300 216.7 L311.1 236 M300 219.7 L309.4 236 M300 222.7 L307.7 236 M300 225.7 L305.9 236 M300 228.7 L304.2 236 M300 231.7 L302.5 236 M300 234.7 L300.7 236" />
+              <path pathLength="1" style="--s:0.560" class="fine" d="M306 212 v24 M300 220.6 h12" />
+              <path pathLength="1" style="--s:0.520" class="fine" d="M298.4 236.9 h15.2" />
+              <path pathLength="1" style="--s:0.500" class="fill" d="M298.8 253.4 h14.4 v2.6 h-14.4 Z" />
+              <path pathLength="1" style="--s:0.520" class="fill" d="M300 256 h12 v30 h-12 Z" />
+              <path pathLength="1" style="--s:0.580" class="glass" d="M311.1 256 L312 257.5 M309.4 256 L312 260.5 M307.7 256 L312 263.5 M305.9 256 L312 266.5 M304.2 256 L312 269.5 M302.5 256 L312 272.5 M300.7 256 L312 275.5 M300 257.7 L312 278.5 M300 260.7 L312 281.5 M300 263.7 L312 284.5 M300 266.7 L311.1 286 M300 269.7 L309.4 286 M300 272.7 L307.7 286 M300 275.7 L305.9 286 M300 278.7 L304.2 286 M300 281.7 L302.5 286 M300 284.7 L300.7 286" />
+              <path pathLength="1" style="--s:0.600" class="fine" d="M306 256 v30 M300 266.8 h12" />
+              <path pathLength="1" style="--s:0.560" class="fine" d="M298.4 286.9 h15.2" />
+              <path pathLength="1" style="--s:0.440" class="fill" d="M316.8 164.4 h14.4 v2.6 h-14.4 Z" />
+              <path pathLength="1" style="--s:0.460" class="fill" d="M318 167 h12 v15 h-12 Z" />
+              <path pathLength="1" style="--s:0.520" class="glass" d="M329.1 167 L330 168.5 M327.4 167 L330 171.5 M325.7 167 L330 174.5 M323.9 167 L330 177.5 M322.2 167 L330 180.5 M320.5 167 L329.1 182 M318.7 167 L327.4 182 M318 168.7 L325.7 182 M318 171.7 L323.9 182 M318 174.7 L322.2 182 M318 177.7 L320.5 182 M318 180.7 L318.7 182" />
+              <path pathLength="1" style="--s:0.540" class="fine" d="M324 167 v15" />
+              <path pathLength="1" style="--s:0.500" class="fine" d="M316.4 182.9 h15.2" />
+              <path pathLength="1" style="--s:0.480" class="fill" d="M316.8 209.4 h14.4 v2.6 h-14.4 Z" />
+              <path pathLength="1" style="--s:0.500" class="fill" d="M318 212 h12 v24 h-12 Z" />
+              <path pathLength="1" style="--s:0.560" class="glass" d="M329.1 212 L330 213.5 M327.4 212 L330 216.5 M325.7 212 L330 219.5 M323.9 212 L330 222.5 M322.2 212 L330 225.5 M320.5 212 L330 228.5 M318.7 212 L330 231.5 M318 213.7 L330 234.5 M318 216.7 L329.1 236 M318 219.7 L327.4 236 M318 222.7 L325.7 236 M318 225.7 L323.9 236 M318 228.7 L322.2 236 M318 231.7 L320.5 236 M318 234.7 L318.7 236" />
+              <path pathLength="1" style="--s:0.580" class="fine" d="M324 212 v24 M318 220.6 h12" />
+              <path pathLength="1" style="--s:0.540" class="fine" d="M316.4 236.9 h15.2" />
+              <path pathLength="1" style="--s:0.520" class="fill" d="M316.8 253.4 h14.4 v2.6 h-14.4 Z" />
+              <path pathLength="1" style="--s:0.540" class="fill" d="M318 256 h12 v30 h-12 Z" />
+              <path pathLength="1" style="--s:0.600" class="glass" d="M329.1 256 L330 257.5 M327.4 256 L330 260.5 M325.7 256 L330 263.5 M323.9 256 L330 266.5 M322.2 256 L330 269.5 M320.5 256 L330 272.5 M318.7 256 L330 275.5 M318 257.7 L330 278.5 M318 260.7 L330 281.5 M318 263.7 L330 284.5 M318 266.7 L329.1 286 M318 269.7 L327.4 286 M318 272.7 L325.7 286 M318 275.7 L323.9 286 M318 278.7 L322.2 286 M318 281.7 L320.5 286 M318 284.7 L318.7 286" />
+              <path pathLength="1" style="--s:0.620" class="fine" d="M324 256 v30 M318 266.8 h12" />
+              <path pathLength="1" style="--s:0.580" class="fine" d="M316.4 286.9 h15.2" />
+              <path pathLength="1" style="--s:0.300" class="fill" d="M204 298 V178 Q249.5 170 295 178 V298 Z" />
+              <path pathLength="1" style="--s:0.550" class="stone" d="M205 190 Q249.5 194 294 190" />
+              <path pathLength="1" style="--s:0.550" class="stone" d="M205 197 Q249.5 201 294 197" />
+              <path pathLength="1" style="--s:0.550" class="stone" d="M205 204 Q249.5 208 294 204" />
+              <path pathLength="1" style="--s:0.550" class="stone" d="M205 211 Q249.5 215 294 211" />
+              <path pathLength="1" style="--s:0.550" class="stone" d="M205 218 Q249.5 222 294 218" />
+              <path pathLength="1" style="--s:0.550" class="stone" d="M205 225 Q249.5 229 294 225" />
+              <path pathLength="1" style="--s:0.550" class="stone" d="M205 232 Q249.5 236 294 232" />
+              <path pathLength="1" style="--s:0.550" class="stone" d="M205 239 Q249.5 243 294 239" />
+              <path pathLength="1" style="--s:0.550" class="stone" d="M205 246 Q249.5 250 294 246" />
+              <path pathLength="1" style="--s:0.550" class="stone" d="M205 253 Q249.5 257 294 253" />
+              <path pathLength="1" style="--s:0.550" class="stone" d="M205 260 Q249.5 264 294 260" />
+              <path pathLength="1" style="--s:0.550" class="stone" d="M205 267 Q249.5 271 294 267" />
+              <path pathLength="1" style="--s:0.550" class="stone" d="M205 274 Q249.5 278 294 274" />
+              <path pathLength="1" style="--s:0.550" class="stone" d="M205 281 Q249.5 285 294 281" />
+              <path pathLength="1" style="--s:0.550" class="stone" d="M205 288 Q249.5 292 294 288" />
+              <path pathLength="1" style="--s:0.550" class="stone" d="M205 295 Q249.5 299 294 295" />
+              <path pathLength="1" style="--s:0.560" class="hatch" d="M293.9 179 L293.9 298 M292 179.1 L292 298 M289.7 179.2 L289.7 298 M287.8 179.3 L287.8 298 M285.7 179.4 L285.7 298 M283.5 179.5 L283.5 298 M281.4 179.5 L281.4 298 M279.3 179.6 L279.3 298 M277.3 179.7 L277.3 298 M275.4 179.8 L275.4 298 M273 179.9 L273 298 M270.7 180 L270.7 298" />
+              <path pathLength="1" style="--s:0.360" class="gold fill" d="M200 178 Q249.5 162 299 178 L297 185 Q249.5 171 202 185 Z" />
+              <path pathLength="1" style="--s:0.440" class="gold-fine" d="M203 182 Q249.5 168 296 182" />
+              <path pathLength="1" style="--s:0.500" class="fill" d="M209 190.4 h16.7 v2.6 h-16.7 Z" />
+              <path pathLength="1" style="--s:0.520" class="fill" d="M210.2 193 h14.3 v13 h-14.3 Z" />
+              <path pathLength="1" style="--s:0.580" class="glass" d="M223.6 193 L224.5 194.5 M221.9 193 L224.5 197.5 M220.1 193 L224.5 200.5 M218.4 193 L224.5 203.5 M216.7 193 L224.2 206 M214.9 193 L222.4 206 M213.2 193 L220.7 206 M211.5 193 L219 206 M210.2 193.8 L217.3 206 M210.2 196.8 L215.5 206 M210.2 199.8 L213.8 206 M210.2 202.8 L212.1 206 M210.2 205.8 L210.3 206" />
+              <path pathLength="1" style="--s:0.600" class="fine" d="M217.3 193 v13" />
+              <path pathLength="1" style="--s:0.560" class="fine" d="M208.6 206.9 h17.5" />
+              <path pathLength="1" style="--s:0.500" class="fill" d="M238.3 190.4 h22.4 v2.6 h-22.4 Z" />
+              <path pathLength="1" style="--s:0.520" class="fill" d="M239.5 193 h20 v13 h-20 Z" />
+              <path pathLength="1" style="--s:0.580" class="glass" d="M258.6 193 L259.5 194.5 M256.9 193 L259.5 197.5 M255.2 193 L259.5 200.5 M253.4 193 L259.5 203.5 M251.7 193 L259.2 206 M250 193 L257.5 206 M248.2 193 L255.7 206 M246.5 193 L254 206 M244.8 193 L252.3 206 M243 193 L250.6 206 M241.3 193 L248.8 206 M239.6 193 L247.1 206 M239.5 195.9 L245.4 206 M239.5 198.9 L243.6 206 M239.5 201.9 L241.9 206 M239.5 204.9 L240.2 206" />
+              <path pathLength="1" style="--s:0.600" class="fine" d="M249.5 193 v13" />
+              <path pathLength="1" style="--s:0.560" class="fine" d="M237.9 206.9 h23.2" />
+              <path pathLength="1" style="--s:0.500" class="fill" d="M273.3 190.4 h16.7 v2.6 h-16.7 Z" />
+              <path pathLength="1" style="--s:0.520" class="fill" d="M274.5 193 h14.3 v13 h-14.3 Z" />
+              <path pathLength="1" style="--s:0.580" class="glass" d="M287.9 193 L288.8 194.5 M286.2 193 L288.8 197.5 M284.5 193 L288.8 200.5 M282.7 193 L288.8 203.5 M281 193 L288.5 206 M279.3 193 L286.8 206 M277.6 193 L285.1 206 M275.8 193 L283.3 206 M274.5 193.8 L281.6 206 M274.5 196.8 L279.9 206 M274.5 199.8 L278.1 206 M274.5 202.8 L276.4 206 M274.5 205.8 L274.7 206" />
+              <path pathLength="1" style="--s:0.600" class="fine" d="M281.7 193 v13" />
+              <path pathLength="1" style="--s:0.560" class="fine" d="M272.9 206.9 h17.5" />
+              <path pathLength="1" style="--s:0.550" class="fill" d="M209 210.4 h16.7 v2.6 h-16.7 Z" />
+              <path pathLength="1" style="--s:0.570" class="fill" d="M210.2 213 h14.3 v26 h-14.3 Z" />
+              <path pathLength="1" style="--s:0.630" class="glass" d="M223.6 213 L224.5 214.5 M221.9 213 L224.5 217.5 M220.1 213 L224.5 220.5 M218.4 213 L224.5 223.5 M216.7 213 L224.5 226.5 M214.9 213 L224.5 229.5 M213.2 213 L224.5 232.5 M211.5 213 L224.5 235.5 M210.2 213.8 L224.5 238.5 M210.2 216.8 L223 239 M210.2 219.8 L221.3 239 M210.2 222.8 L219.6 239 M210.2 225.8 L217.8 239 M210.2 228.8 L216.1 239 M210.2 231.8 L214.4 239 M210.2 234.8 L212.6 239 M210.2 237.8 L210.9 239" />
+              <path pathLength="1" style="--s:0.650" class="fine" d="M217.3 213 v26 M210.2 222.4 h14.3" />
+              <path pathLength="1" style="--s:0.610" class="fine" d="M208.6 239.9 h17.5" />
+              <path pathLength="1" style="--s:0.550" class="fill" d="M238.3 210.4 h22.4 v2.6 h-22.4 Z" />
+              <path pathLength="1" style="--s:0.570" class="fill" d="M239.5 213 h20 v26 h-20 Z" />
+              <path pathLength="1" style="--s:0.630" class="glass" d="M258.6 213 L259.5 214.5 M256.9 213 L259.5 217.5 M255.2 213 L259.5 220.5 M253.4 213 L259.5 223.5 M251.7 213 L259.5 226.5 M250 213 L259.5 229.5 M248.2 213 L259.5 232.5 M246.5 213 L259.5 235.5 M244.8 213 L259.5 238.5 M243 213 L258.1 239 M241.3 213 L256.3 239 M239.6 213 L254.6 239 M239.5 215.9 L252.9 239 M239.5 218.9 L251.1 239 M239.5 221.9 L249.4 239 M239.5 224.9 L247.7 239 M239.5 227.9 L245.9 239 M239.5 230.9 L244.2 239 M239.5 233.9 L242.5 239 M239.5 236.9 L240.7 239" />
+              <path pathLength="1" style="--s:0.650" class="fine" d="M249.5 213 v26 M239.5 222.4 h20" />
+              <path pathLength="1" style="--s:0.610" class="fine" d="M237.9 239.9 h23.2" />
+              <path pathLength="1" style="--s:0.550" class="fill" d="M273.3 210.4 h16.7 v2.6 h-16.7 Z" />
+              <path pathLength="1" style="--s:0.570" class="fill" d="M274.5 213 h14.3 v26 h-14.3 Z" />
+              <path pathLength="1" style="--s:0.630" class="glass" d="M287.9 213 L288.8 214.5 M286.2 213 L288.8 217.5 M284.5 213 L288.8 220.5 M282.7 213 L288.8 223.5 M281 213 L288.8 226.5 M279.3 213 L288.8 229.5 M277.6 213 L288.8 232.5 M275.8 213 L288.8 235.5 M274.5 213.8 L288.8 238.5 M274.5 216.8 L287.4 239 M274.5 219.8 L285.6 239 M274.5 222.8 L283.9 239 M274.5 225.8 L282.2 239 M274.5 228.8 L280.4 239 M274.5 231.8 L278.7 239 M274.5 234.8 L277 239 M274.5 237.8 L275.2 239" />
+              <path pathLength="1" style="--s:0.650" class="fine" d="M281.7 213 v26 M274.5 222.4 h14.3" />
+              <path pathLength="1" style="--s:0.610" class="fine" d="M272.9 239.9 h17.5" />
+              <path pathLength="1" style="--s:0.600" class="fill" d="M209 251.4 h16.7 v2.6 h-16.7 Z" />
+              <path pathLength="1" style="--s:0.620" class="fill" d="M210.2 254 h14.3 v30 h-14.3 Z" />
+              <path pathLength="1" style="--s:0.680" class="glass" d="M223.6 254 L224.5 255.5 M221.9 254 L224.5 258.5 M220.1 254 L224.5 261.5 M218.4 254 L224.5 264.5 M216.7 254 L224.5 267.5 M214.9 254 L224.5 270.5 M213.2 254 L224.5 273.5 M211.5 254 L224.5 276.5 M210.2 254.8 L224.5 279.5 M210.2 257.8 L224.5 282.5 M210.2 260.8 L223.6 284 M210.2 263.8 L221.9 284 M210.2 266.8 L220.1 284 M210.2 269.8 L218.4 284 M210.2 272.8 L216.7 284 M210.2 275.8 L214.9 284 M210.2 278.8 L213.2 284 M210.2 281.8 L211.5 284" />
+              <path pathLength="1" style="--s:0.700" class="fine" d="M217.3 254 v30 M210.2 264.8 h14.3" />
+              <path pathLength="1" style="--s:0.660" class="fine" d="M208.6 284.9 h17.5" />
+              <path pathLength="1" style="--s:0.600" class="fill" d="M238.3 251.4 h22.4 v2.6 h-22.4 Z" />
+              <path pathLength="1" style="--s:0.620" class="fill" d="M239.5 254 h20 v30 h-20 Z" />
+              <path pathLength="1" style="--s:0.680" class="glass" d="M258.6 254 L259.5 255.5 M256.9 254 L259.5 258.5 M255.2 254 L259.5 261.5 M253.4 254 L259.5 264.5 M251.7 254 L259.5 267.5 M250 254 L259.5 270.5 M248.2 254 L259.5 273.5 M246.5 254 L259.5 276.5 M244.8 254 L259.5 279.5 M243 254 L259.5 282.5 M241.3 254 L258.6 284 M239.6 254 L256.9 284 M239.5 256.9 L255.2 284 M239.5 259.9 L253.4 284 M239.5 262.9 L251.7 284 M239.5 265.9 L250 284 M239.5 268.9 L248.2 284 M239.5 271.9 L246.5 284 M239.5 274.9 L244.8 284 M239.5 277.9 L243 284 M239.5 280.9 L241.3 284 M239.5 283.9 L239.6 284" />
+              <path pathLength="1" style="--s:0.700" class="fine" d="M249.5 254 v30 M239.5 264.8 h20" />
+              <path pathLength="1" style="--s:0.660" class="fine" d="M237.9 284.9 h23.2" />
+              <path pathLength="1" style="--s:0.600" class="fill" d="M273.3 251.4 h16.7 v2.6 h-16.7 Z" />
+              <path pathLength="1" style="--s:0.620" class="fill" d="M274.5 254 h14.3 v30 h-14.3 Z" />
+              <path pathLength="1" style="--s:0.680" class="glass" d="M287.9 254 L288.8 255.5 M286.2 254 L288.8 258.5 M284.5 254 L288.8 261.5 M282.7 254 L288.8 264.5 M281 254 L288.8 267.5 M279.3 254 L288.8 270.5 M277.6 254 L288.8 273.5 M275.8 254 L288.8 276.5 M274.5 254.8 L288.8 279.5 M274.5 257.8 L288.8 282.5 M274.5 260.8 L287.9 284 M274.5 263.8 L286.2 284 M274.5 266.8 L284.5 284 M274.5 269.8 L282.7 284 M274.5 272.8 L281 284 M274.5 275.8 L279.3 284 M274.5 278.8 L277.6 284 M274.5 281.8 L275.8 284" />
+              <path pathLength="1" style="--s:0.700" class="fine" d="M281.7 254 v30 M274.5 264.8 h14.3" />
+              <path pathLength="1" style="--s:0.660" class="fine" d="M272.9 284.9 h17.5" />
+              <path pathLength="1" style="--s:0.400" class="fill" d="M150 298 V216 L192.5 196 L235 216 V298 Z" />
+              <path pathLength="1" style="--s:0.500" class="fine" d="M155 219 L192.5 201 L230 219" />
+              <path pathLength="1" style="--s:0.420" class="fill" d="M146 298 V210 H157 V298 Z M228 298 V210 H239 V298 Z" />
+              <path pathLength="1" style="--s:0.500" d="M146 210 L151.5 198 L157 210 M228 210 L233.5 198 L239 210" />
+              <path pathLength="1" style="--s:0.620" class="stone" d="M173.4 229 h7 M185.7 229 h7.2 M198.4 229 h6.5 M209.2 229 h8.1 M160.8 236 h5.6 M171.9 236 h7 M176.5 243 h8.3 M173.8 250 h5.4 M195 250 h8.4 M160.3 257 h8.1 M171.8 257 h8.2 M197.3 257 h7.9 M222.4 257 h3.6 M171.3 271 h4.2 M196.3 271 h7.7 M178.2 278 h6.1 M188.9 278 h4.1 M199 278 h5.4 M219.5 278 h6.5 M174.3 285 h8.1 M200.6 285 h7.7 M183.6 292 h8" />
+              <path pathLength="1" style="--s:0.580" class="fine" d="M192.5 226 m-5 0 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0" />
+              <path pathLength="1" style="--s:0.480" class="fill" d="M168 298 V268 A24.5 24.5 0 0 1 217 268 V298 Z" />
+              <path pathLength="1" style="--s:0.600" class="fine" d="M168 268 L173.5 268 M169.2 260.4 L174.4 262.1 M172.7 253.6 L177.1 256.8 M178.1 248.2 L181.3 252.6 M184.9 244.7 L186.6 249.9 M192.5 243.5 L192.5 249 M200.1 244.7 L198.4 249.9 M206.9 248.2 L203.7 252.6 M212.3 253.6 L207.9 256.8 M215.8 260.4 L210.6 262.1 M217 268 L211.5 268" />
+              <path pathLength="1" style="--s:0.550" class="fill" d="M173.5 298 V268 A19 19 0 0 1 211.5 268 V298 Z" />
+              <path pathLength="1" style="--s:0.640" class="glass" d="M210.8 268 L211.5 270.7 M209.3 268 L211.5 276.1 M207.9 268 L211.5 281.5 M206.4 268 L211.5 286.9 M205 268 L211.5 292.3 M203.5 268 L211.5 297.8 M202.1 268 L210.1 298 M200.6 268 L208.7 298 M199.2 268 L207.2 298 M197.7 268 L205.8 298 M196.3 268 L204.3 298 M194.8 268 L202.9 298 M193.4 268 L201.4 298 M191.9 268 L200 298 M190.5 268 L198.5 298 M189 268 L197.1 298 M187.6 268 L195.6 298 M186.1 268 L194.2 298 M184.7 268 L192.7 298 M183.2 268 L191.3 298 M181.8 268 L189.8 298 M180.3 268 L188.4 298 M178.9 268 L186.9 298 M177.4 268 L185.5 298 M176 268 L184 298 M174.5 268 L182.6 298 M173.5 269.5 L181.1 298 M173.5 274.9 L179.7 298 M173.5 280.3 L178.2 298 M173.5 285.8 L176.8 298 M173.5 291.2 L175.3 298 M173.5 296.6 L173.9 298" />
+              <path pathLength="1" style="--s:0.660" class="fine" d="M192.5 249 V298 M179 274 h8 v16 h-8 Z M198 274 h8 v16 h-8 Z" />
+              <path pathLength="1" style="--s:0.600" class="fine" d="M166 301 H219 M163 305 H222 M160 309 H225" />
+              <path pathLength="1" style="--s:0.660" class="fill" d="M0 300 q3.4 -5.5 6.7 0 q3.8 -5.2 7.7 0 q2.9 -6.9 5.7 0 q4 -5.6 8 0 q3.5 -5.9 7 0 q3.1 -4.2 6.2 0 q3.6 -6.7 7.2 0 q2.7 -6.9 5.4 0 q3.2 -7 6.5 0 q4 -4.8 8.1 0 q2.9 -6.7 5.9 0 q4.5 -6.4 8.9 0 q3.7 -5.6 7.3 0 q4.1 -6.5 8.1 0 q4.2 -4.9 8.3 0 q4.2 -6.9 8.3 0 q3.6 -4 7.3 0 q2.9 -6 5.8 0 q3.4 -6.8 6.7 0 q3.8 -6.1 7.6 0 q2.8 -5.6 5.6 0 q3.9 -6.8 7.8 0 q4.3 -4.8 8.6 0 V312 H0 Z" />
+              <path pathLength="1" style="--s:0.760" class="leaf" d="M158 309.6 L156.6 312 M158 304.8 L153.8 312 M158 299.3 L150.7 312 M156.3 298 L148.2 312 M153.9 298 L145.8 312 M151.4 298 L143.3 312 M148.4 298 L140.4 312 M145.8 298 L137.7 312 M142.9 298 L134.8 312 M139.8 298 L131.7 312 M136.8 298 L128.7 312 M134.4 298 L126.3 312 M131.5 298 L123.4 312 M128.5 298 L120.4 312 M125.5 298 L117.4 312 M122.4 298 L114.4 312 M119.4 298 L111.3 312 M116.5 298 L108.5 312 M113.5 298 L105.4 312 M110.7 298 L102.6 312 M108.2 298 L100.1 312 M105.6 298 L97.5 312 M102.5 298 L94.4 312 M99.9 298 L91.8 312 M97.1 298 L89 312 M94 298 L85.9 312 M91.1 298 L83 312 M88.1 298 L80 312 M85.3 298 L77.3 312 M82.6 298 L74.5 312 M80.1 298 L72.1 312 M77.6 298 L69.5 312 M75.1 298 L67.1 312 M72.3 298 L64.3 312 M69.5 298 L61.5 312 M67.1 298 L59 312 M64.2 298 L56.2 312 M61.8 298 L53.7 312 M59.1 298 L51 312 M56.8 298 L48.7 312 M54 298 L45.9 312 M51.5 298 L43.4 312 M48.4 298 L40.3 312 M45.7 298 L37.6 312 M42.7 298 L34.6 312 M40 298 L31.9 312 M37.3 298 L29.3 312 M34.3 298 L26.2 312 M31.7 298 L23.6 312 M28.9 298 L20.8 312 M26 298 L17.9 312 M22.8 298 L14.8 312 M19.9 298 L11.8 312 M17.5 298 L9.4 312 M14.8 298 L6.7 312 M11.6 298 L3.5 312 M8.6 298 L0.5 312 M5.9 298 L0 308.2 M3.4 298 L0 303.9 M0.9 298 L0 299.5" />
+              <path pathLength="1" style="--s:0.670" class="fill" d="M227 300 q2.9 -6.7 5.7 0 q3 -6.1 6.1 0 q3.9 -4.7 7.8 0 q3.5 -5.9 7.1 0 q3 -5.6 6.1 0 q3.8 -6.9 7.5 0 q3.1 -4.5 6.1 0 q3.5 -5.8 7 0 q3.5 -6.7 6.9 0 q2.9 -5.5 5.8 0 q3.4 -4.6 6.9 0 q3.4 -5.4 6.8 0 q3.3 -6.3 6.5 0 q4.5 -6.9 8.9 0 q2.9 -5.1 5.9 0 q4.4 -4.2 8.8 0 q2.7 -4.2 5.4 0 q4.4 -5.5 8.8 0 q3.4 -4.3 6.7 0 q4.3 -7 8.5 0 q3.9 -6.7 7.8 0 q3.6 -4.9 7.3 0 q2.9 -4.9 5.7 0 q2.8 -5.1 5.6 0 q2.6 -4.1 5.2 0 q4.3 -6.5 8.6 0 V312 H227 Z" />
+              <path pathLength="1" style="--s:0.770" class="leaf" d="M400 309.6 L398.6 312 M400 304.3 L395.6 312 M400 299.8 L392.9 312 M398.3 298 L390.2 312 M395.5 298 L387.4 312 M392.5 298 L384.4 312 M389.9 298 L381.8 312 M387.1 298 L379 312 M384.3 298 L376.2 312 M381.2 298 L373.1 312 M378.6 298 L370.5 312 M376.2 298 L368.1 312 M373.5 298 L365.4 312 M370.4 298 L362.3 312 M367.9 298 L359.8 312 M365 298 L357 312 M362.6 298 L354.5 312 M360 298 L351.9 312 M357.1 298 L349 312 M354.7 298 L346.6 312 M352 298 L343.9 312 M349.1 298 L341 312 M346.4 298 L338.3 312 M343.4 298 L335.4 312 M340.4 298 L332.3 312 M337.8 298 L329.7 312 M334.8 298 L326.7 312 M331.8 298 L323.7 312 M329 298 L320.9 312 M326.1 298 L318 312 M323.3 298 L315.2 312 M320.3 298 L312.2 312 M317.4 298 L309.3 312 M314.8 298 L306.7 312 M311.9 298 L303.8 312 M309 298 L300.9 312 M306.2 298 L298.2 312 M303.1 298 L295.1 312 M300.5 298 L292.4 312 M297.7 298 L289.6 312 M294.9 298 L286.8 312 M292 298 L283.9 312 M289.5 298 L281.4 312 M286.6 298 L278.5 312 M284.1 298 L276.1 312 M281.4 298 L273.3 312 M278.6 298 L270.5 312 M275.7 298 L267.6 312 M272.6 298 L264.5 312 M269.4 298 L261.4 312 M266.9 298 L258.8 312 M263.8 298 L255.7 312 M261 298 L253 312 M258.3 298 L250.2 312 M255.9 298 L247.8 312 M252.8 298 L244.7 312 M250.3 298 L242.2 312 M247.7 298 L239.6 312 M245.1 298 L237 312 M242.5 298 L234.4 312 M239.9 298 L231.8 312 M237.3 298 L229.2 312 M234.5 298 L227 311 M231.9 298 L227 306.4 M228.9 298 L227 301.3" />
+              <path pathLength="1" style="--s:0.680" class="fill" d="M119 304 Q128 268 128 266 Q128 268 137 304 Z" />
+              <path pathLength="1" style="--s:0.740" class="leaf" d="M136.6 302.3 L135.8 304 M135.7 298.4 L133 304 M134.9 295.1 L130.7 304 M134 291.4 L128.1 304 M133.1 287.7 L125.6 304 M132.3 284 L123 304 M131.5 280.7 L120.6 304 M130.7 277.6 L119.6 301.4 M129.9 273.8 L122.3 290 M129 270.2 L124.9 278.9 M128.2 266.9 L127.3 268.8" />
+              <path pathLength="1" style="--s:0.680" class="fill" d="M131 304 Q140 268 140 266 Q140 268 149 304 Z" />
+              <path pathLength="1" style="--s:0.740" class="leaf" d="M148.6 302.3 L147.8 304 M147.9 299.3 L145.7 304 M147 295.5 L143 304 M146.1 291.7 L140.3 304 M145.1 287.7 L137.6 304 M144.4 284.7 L135.4 304 M143.6 281 L132.8 304 M142.7 277.3 L131.8 300.5 M141.9 274.2 L134.1 291.1 M141.1 270.6 L136.6 280.2 M140.4 267.5 L138.9 270.6" />
+              <path pathLength="1" style="--s:0.680" class="fill" d="M236 304 Q245 268 245 266 Q245 268 254 304 Z" />
+              <path pathLength="1" style="--s:0.740" class="leaf" d="M253.6 302.3 L252.8 304 M252.9 299.3 L250.7 304 M252.1 296.1 L248.4 304 M251.2 292.3 L245.8 304 M250.4 288.7 L243.3 304 M249.5 285 L240.6 304 M248.6 281 L237.8 304 M247.8 277.9 L236.3 302.6 M246.9 274.1 L239.1 290.9 M246 270.3 L241.9 279.1 M245.2 266.7 L244.5 268" />
+              <path pathLength="1" style="--s:0.680" class="fill" d="M249 304 Q258 268 258 266 Q258 268 267 304 Z" />
+              <path pathLength="1" style="--s:0.740" class="leaf" d="M266.6 302.3 L265.8 304 M265.9 299.2 L263.6 304 M265.1 295.8 L261.2 304 M264.3 292.4 L258.9 304 M263.5 289.2 L256.6 304 M262.6 285.6 L254.1 304 M261.8 282 L251.5 304 M261 278.8 L249.3 304 M260.3 275.7 L251 295.7 M259.5 272.3 L253.5 285.2 M258.6 268.6 L256.1 273.9" />
+              <path pathLength="1" style="--s:0.720" class="gold" d="M158 314 h8 l-1.5 -6 h-5 Z M158.5 308 q3.5 -5 7 0 M162 303 v-4" />
+              <path pathLength="1" style="--s:0.720" class="gold" d="M219 314 h8 l-1.5 -6 h-5 Z M219.5 308 q3.5 -5 7 0 M223 303 v-4" />
+              <path pathLength="1" style="--s:0.700" class="fill" d="M42.5 236 L42.9 251.8 L38.9 265.4 L32.6 274.4 L27.3 285.4 L19.8 288.8 L12.5 285.2 L6.1 279.4 L-0.4 273.8 L-6.7 265.2 L-10.1 251.3 L-8.6 236 L-8.9 221.4 L-3.6 210.8 L-1.2 196.2 L5.4 189.7 L12.1 182 L20 181 L25.6 193.8 L34.6 193.1 L36.1 210.2 L43.2 220 L44.5 236 Z" />
+              <path pathLength="1" style="--s:0.780" class="leaf" d="M39.4 280.5 L37.8 282.8 M39.4 276.4 L34.9 282.8 M39.4 272.1 L31.9 282.8 M39.4 268.1 L29.1 282.8 M39.4 263 L25.5 282.8 M39.4 258.1 L22.1 282.8 M39.4 252.9 L18.5 282.8 M39.4 248 L15 282.8 M39.4 243.6 L12 282.8 M39.4 238.7 L8.5 282.8 M39.4 234.4 L5.5 282.8 M39.4 230.1 L2.5 282.8 M39.4 225.7 L-0.6 282.8 M39.4 220.9 L-4 282.8 M39.4 216.6 L-7 282.8 M39.4 212 L-7.4 278.8 M39.4 207.3 L-7.4 274.2 M37.7 204.8 L-7.4 269.2 M34.6 204.8 L-7.4 264.8 M31.5 204.8 L-7.4 260.3 M28.3 204.8 L-7.4 255.7 M25.1 204.8 L-7.4 251.2 M21.7 204.8 L-7.4 246.4 M18.9 204.8 L-7.4 242.4 M16.1 204.8 L-7.4 238.3 M13.3 204.8 L-7.4 234.4 M10.2 204.8 L-7.4 230 M6.7 204.8 L-7.4 225 M3.5 204.8 L-7.4 220.3 M0.2 204.8 L-7.4 215.6 M-3.4 204.8 L-7.4 210.5 M-6.9 204.8 L-7.4 205.5" />
+              <path pathLength="1" style="--s:0.750" class="fine" d="M16 272.4 V300" />
+              <path pathLength="1" style="--s:0.710" class="fill" d="M400.4 248 L401.1 260.9 L397.2 271.1 L394.6 283.2 L388.2 285.6 L383 292 L376.7 295.3 L371.4 287.2 L366.8 279.7 L360.7 274 L360.5 260 L356.3 248 L358.6 234.8 L360.1 221.3 L365.6 213.3 L371 206.7 L377.1 205.3 L382.8 207.4 L390 202.4 L393.4 215.7 L396.6 225.7 L402.9 233.9 L402 248 Z" />
+              <path pathLength="1" style="--s:0.790" class="leaf" d="M399.8 287.1 L398.2 289.4 M399.8 282.5 L395 289.4 M399.8 277.4 L391.4 289.4 M399.8 272.5 L388 289.4 M399.8 268.3 L385 289.4 M399.8 264.1 L382.1 289.4 M399.8 259.3 L378.8 289.4 M399.8 254.6 L375.4 289.4 M399.8 250.4 L372.5 289.4 M399.8 246.2 L369.6 289.4 M399.8 241.7 L366.4 289.4 M399.8 237.7 L363.6 289.4 M399.8 232.8 L360.2 289.3 M399.8 228 L360.2 284.6 M399.8 224 L360.2 280.5 M399.1 220.4 L360.2 275.9 M395.8 220.4 L360.2 271.2 M393 220.4 L360.2 267.3 M389.9 220.4 L360.2 262.8 M386.5 220.4 L360.2 257.9 M383.3 220.4 L360.2 253.4 M379.9 220.4 L360.2 248.6 M377 220.4 L360.2 244.4 M373.4 220.4 L360.2 239.2 M370 220.4 L360.2 234.4 M366.8 220.4 L360.2 229.8 M364.1 220.4 L360.2 226 M361.1 220.4 L360.2 221.6" />
+              <path pathLength="1" style="--s:0.760" class="fine" d="M380 280.2 V300" />
+              <path pathLength="1" style="--s:0.740" class="fine" d="M0 322 H400" />
+            </g>
+          </svg>
+          <p class="map-links">
+            <a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=Van+Dusen+Mansion%2C+1900+LaSalle+Ave%2C+Minneapolis%2C+MN+55403" target="_blank" rel="noopener noreferrer">Google Maps</a>
+            <a class="text-link" href="https://maps.apple.com/?q=Van+Dusen+Mansion&amp;address=1900+LaSalle+Ave%2C+Minneapolis%2C+MN+55403" target="_blank" rel="noopener noreferrer">Apple Maps</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TIMELINE — a vine that grows as you scroll ============ -->
+    <section class="sec timeline-sec" id="timeline">
+      <header class="sec-head reveal">
+        <p class="script-kicker">the order of the day</p>
+        <h2>Wedding Day Timeline</h2>
+        <div class="divider" aria-hidden="true"><span></span><div class="mono tiny"><span data-bind="i1">C</span><span data-bind="i2">G</span></div><span></span></div>
+      </header>
+      <div class="vine-tl">
+        <svg class="bot vine" aria-hidden="true"></svg>
+        <div class="tl-item"><div class="tl-card"><time>3:30 <small>pm</small></time><h3>Arrival</h3><p>Find your seat in the courtyard.</p></div></div>
+        <div class="tl-item"><div class="tl-card"><time>4:00 <small>pm</small></time><h3>Ceremony</h3><p>We say “I do.”</p></div></div>
+        <div class="tl-item"><div class="tl-card"><time>4:30 <small>pm</small></time><h3>Cocktail Hour</h3><p>Drinks and hors d’oeuvres in the mansion parlors.</p></div></div>
+        <div class="tl-item"><div class="tl-card"><time>5:30 <small>pm</small></time><h3>Reception</h3><p>Join us inside as the celebration begins.</p></div></div>
+        <div class="tl-item"><div class="tl-card"><time>6:00 <small>pm</small></time><h3>Dinner</h3><p>Dinner and toasts.</p></div></div>
+        <div class="tl-item"><div class="tl-card"><time>7:30 <small>pm</small></time><h3>First Dance</h3><p>Then the dance floor is open.</p></div></div>
+        <div class="tl-item"><div class="tl-card"><time>8:00 <small>pm</small></time><h3>Cake Cutting</h3><p>Something sweet to share.</p></div></div>
+        <div class="tl-item"><div class="tl-card"><time>9:00 <small>pm</small></time><h3>Send-Off</h3><p>See us out into the summer night.</p></div></div>
+      </div>
+    </section>
+
+    <!-- ============ ATTIRE ============ -->
+    <section class="sec attire" id="attire">
+      <div class="piece dark attire-card" style="--rot:.5deg">
+        <div class="mono foil-mono small" aria-hidden="true"><span data-bind="i1">C</span><span data-bind="i2">G</span></div>
+        <p class="label foil">Attire</p>
+        <h2 class="script-title foil">Black Tie</h2>
+        <p class="attire-lead">We kindly request black tie attire for the evening.</p>
+        <div class="attire-cols">
+          <div><p class="label">Suits</p><p>Tuxedos or dark formal suits with a tie or bow tie.</p></div>
+          <div><p class="label">Dresses</p><p>Floor-length gowns or elegant formal evening dresses.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TRAVEL ============ -->
+    <section class="sec travel" id="travel">
+      <svg class="bot side-bot right" data-bot="side" data-seed="17" aria-hidden="true"></svg>
+      <header class="sec-head reveal">
+        <p class="script-kicker">getting here</p>
+        <h2>Travel &amp; Stay</h2>
+        <div class="divider" aria-hidden="true"><span></span><div class="mono tiny"><span data-bind="i1">C</span><span data-bind="i2">G</span></div><span></span></div>
+      </header>
+      <div class="enclosures">
+        <article class="piece enclosure deboss" style="--rot:-1.4deg">
+          <p class="label">By air</p>
+          <h3>MSP Airport</h3>
+          <p>Fly into Minneapolis–Saint Paul International. The mansion is about a 20-minute drive away.</p>
+        </article>
+        <article class="piece enclosure deboss" style="--rot:.6deg">
+          <p class="label">Where to stay</p>
+          <h3>Nearby Hotels</h3>
+          <p>If you’d like to stay close to the mansion, these highly rated downtown hotels are just minutes away:</p>
+          <ul class="hotel-list">
+            <li><b>Hyatt Regency Minneapolis</b><span>1300 Nicollet Mall</span></li>
+            <li><b>Hotel Ivy, a Luxury Collection Hotel</b><span>201 South 11th Street</span></li>
+          </ul>
+        </article>
+        <article class="piece enclosure deboss" style="--rot:1.5deg">
+          <p class="label">Getting around</p>
+          <h3>Parking &amp; Rides</h3>
+          <p>Guest parking is in the lot at <a class="addr" href="https://www.google.com/maps/search/?api=1&amp;query=122+W+Franklin+Ave%2C+Minneapolis%2C+MN+55404" target="_blank" rel="noopener noreferrer">122 W Franklin Ave, Minneapolis, MN 55404</a>, right next to the venue. You’re also welcome to take the shuttle.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ REGISTRY ============ -->
+    <section class="sec registry" id="registry">
+      <div class="piece registry-card deboss" style="--rot:-.8deg">
+        <p class="script-kicker">with gratitude</p>
+        <h2>Registry</h2>
+        <p>Your presence is the only gift we need. If you would like to give something more, we’re registered below.</p>
+        <ul class="registry-links">
+          <!-- registries at Target and Amazon; the honeymoon fund goes to PayPal.Me -->
+          <li><a href="https://www.target.com/gift-registry/gift/Cole-GeAn-Wedding" target="_blank" rel="noopener noreferrer">Target Registry</a></li>
+          <li><a href="https://www.amazon.com/wedding/guest-view/1WBCSIFJULTJZ" target="_blank" rel="noopener noreferrer">Amazon Registry</a></li>
+          <li><a href="https://paypal.me/ColeLeonard2525" target="_blank" rel="noopener noreferrer">Honeymoon Fund</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ RSVP ============ -->
+    <section class="sec rsvp" id="rsvp">
+      <div class="rsvp-wrap">
+        <svg class="bot rsvp-bot" data-bot="corner" data-seed="41" aria-hidden="true"></svg>
+        <div class="piece reply-card deboss">
+            <div class="mono small" aria-hidden="true"><span data-bind="i1">C</span><span data-bind="i2">G</span></div>
+            <p class="label">Kindly reply by the first of June, 2027</p>
+            <h2>R.S.V.P.</h2>
+            <p class="signed-in" hidden>Replying as <b></b> · <a href="#">Not you?</a></p>
+            <p class="rsvp-couple" hidden>You’re signed in as the couple — each guest will see their own household here.</p>
+            <form id="rsvpForm" novalidate>
+              <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+              <label class="line-field">
+                <span class="prefix sm">Name</span>
+                <!-- filled with the signed-in guest's household (from the private Google Sheet) -->
+                <select name="name" id="guestName" required aria-label="Your name">
+                  <option value="" disabled selected>Select your name</option>
+                </select>
+              </label>
+              <label class="line-field">
+                <span class="prefix sm">Email</span>
+                <input name="email" type="email" required autocomplete="email" aria-label="Email" />
+              </label>
+              <fieldset class="boxes">
+                <legend class="sr-only">Will you attend?</legend>
+                <label><input type="radio" name="attending" value="yes" required /><i><svg viewBox="0 0 34 34" aria-hidden="true"><circle class="ink-dot" cx="7.2" cy="19.2" r="1.3" /><path class="ink-down" pathLength="1" d="M7.4 19.4 C9.2 20.6 10.6 22.6 11.8 25.8" /><path class="ink-up" pathLength="1" d="M11.8 25.8 C14.4 18.6 19.6 10.8 27.6 4.6" /><path class="ink-tail" pathLength="1" d="M27.6 4.6 C29.6 3.2 31.4 2.6 32.6 2.8" /></svg></i> joyfully accepts</label>
+                <label><input type="radio" name="attending" value="no" /><i><svg viewBox="0 0 34 34" aria-hidden="true"><circle class="ink-dot" cx="7.2" cy="19.2" r="1.3" /><path class="ink-down" pathLength="1" d="M7.4 19.4 C9.2 20.6 10.6 22.6 11.8 25.8" /><path class="ink-up" pathLength="1" d="M11.8 25.8 C14.4 18.6 19.6 10.8 27.6 4.6" /><path class="ink-tail" pathLength="1" d="M27.6 4.6 C29.6 3.2 31.4 2.6 32.6 2.8" /></svg></i> regretfully declines</label>
+              </fieldset>
+              <!-- the guests invited with the chosen name appear here (from CONFIG.guests) -->
+              <fieldset class="boxes party" id="party" hidden>
+                <legend class="party-label">Who is joining you?</legend>
+                <div class="party-list"></div>
+                <p class="party-hint">Check everyone who will be celebrating with you.</p>
+              </fieldset>
+              <label class="line-field">
+                <span class="prefix sm">Note</span>
+                <input name="note" type="text" aria-label="A note for the couple" placeholder="optional" />
+              </label>
+              <button class="btn" type="submit">Send reply</button>
+              <p class="form-msg" role="status" aria-live="polite"></p>
+            </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SONG REQUESTS ============ -->
+    <section class="sec songs" id="songs">
+      <div class="piece dark songs-card" style="--rot:-.5deg">
+        <p class="label foil">For the dance floor</p>
+        <h2 class="script-title foil">Song Requests</h2>
+        <p class="muted">What song will get you dancing? Tell us and we’ll add it to the playlist.</p>
+        <form id="songForm" class="song-form" novalidate>
+              <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <label class="line-field"><span class="prefix sm">Song</span><input name="title" type="text" required aria-label="Song title" /></label>
+          <label class="line-field"><span class="prefix sm">Artist</span><input name="artist" type="text" required aria-label="Artist" /></label>
+          <label class="line-field"><span class="prefix sm">From</span><input name="from" type="text" aria-label="Your name" placeholder="optional" /></label>
+          <button class="btn light" type="submit">Add to playlist</button>
+        </form>
+        <ol class="song-list" aria-live="polite"></ol>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="sec faq" id="faq">
+      <header class="sec-head reveal">
+        <p class="script-kicker">good to know</p>
+        <h2>Questions</h2>
+        <div class="divider" aria-hidden="true"><span></span><div class="mono tiny"><span data-bind="i1">C</span><span data-bind="i2">G</span></div><span></span></div>
+      </header>
+      <div class="faq-list reveal">
+        <details><summary>Is the ceremony indoors or outdoors?</summary><p>The ceremony will be held outside in the mansion’s stone courtyard, with an indoor plan if the weather doesn’t cooperate.</p></details>
+        <details><summary>Can I bring a guest?</summary><p>Your invitation and RSVP card show the number of seats reserved for you.</p></details>
+        <details><summary>Are children invited?</summary><p>Yes! Little ones are welcome to celebrate with us.</p></details>
+        <details><summary>What should I wear?</summary><p>Black tie. July evenings in Minneapolis are warm, so choose breathable fabrics and shoes you can dance in.</p></details>
+        <details><summary>Is there parking?</summary><p>Yes. Guest parking is in the lot at 122 W Franklin Ave, Minneapolis, MN 55404, right next to the venue. You’re also welcome to take the shuttle.</p></details>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="wreath">
+        <svg class="bot" data-bot="wreath" data-seed="23" aria-hidden="true"></svg>
+        <div class="mono large" aria-hidden="true"><span data-bind="i1">C</span><span data-bind="i2">G</span></div>
+      </div>
+      <p class="footer-script">With love, <span data-bind="p1">Cole</span> &amp; <span data-bind="p2">GeAn</span></p>
+      <p class="footer-date">07 · 18 · 2027</p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
